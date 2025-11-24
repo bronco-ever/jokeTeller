@@ -16,12 +16,13 @@ body {
   width: 100vw;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   background: url(./robot.gif);
   background-size: contain;
   background-position: left center;
   background-repeat: no-repeat;
+  padding-top: 2rem;
 }
 
 button {
@@ -50,6 +51,16 @@ button:active {
 button:disabled {
   cursor: default;
   filter: brightness(42%);
+}
+
+#closedCaption {
+  background: transparent;
+  color: #242222;
+  padding: 1rem;
+  border-radius: 7px;
+  backdrop-filter: blur(15px);
+  font-size: 30px;
+  margin-top: 2rem;
 }
 
 
