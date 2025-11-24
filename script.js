@@ -11,17 +11,37 @@ const VoiceRSS={speech:function(e){this._validate(e),this._request(e)},_validate
 // const apiKey = 1a6f82543e5545f1b1d5dd6c037eda33;
 // const apiUrl = `https://api.voicerss.org/?key=${apiKey}&`;
 
-function test() {
-  VoiceRSS.speech({
-    key: '1a6f82543e5545f1b1d5dd6c037eda33',
-    src: 'I want to listen to a longer version',
-    hl: 'en-gb',
-    v: 'Alice',
-    r: 0, 
-    c: 'mp3',
-    f: '44khz_16bit_stereo',
-    ssml: false
-  });
+// function test() {
+//   VoiceRSS.speech({
+//     key: '1a6f82543e5545f1b1d5dd6c037eda33',
+//     src: 'I want to listen to a longer version',
+//     hl: 'en-gb',
+//     v: 'Alice',
+//     r: 0, 
+//     c: 'mp3',
+//     f: '44khz_16bit_stereo',
+//     ssml: false
+//   });
+// }
+// test();
+
+// Get jokes from Joke API
+async function getJokes() {
+  let joke = '';
+  const apiUrl = `https://v2.jokeapi.dev/joke/Programming,Pun?blacklistFlags=nsfw,religious,political,racist,sexist,explicit`;
+
+  try {
+    const response = await fetch(apiUrl);
+    const data = await response.json();
+    if (data.setup) {
+      joke = `${data.setup} ... ${data.delivery}`;
+    } else {
+      joke = data.joke;
+    }
+    console.log(joke);
+  } catch (error) {
+    console.log('Error here: ', error);
+  }
 }
 
-test();
+getJokes();
