@@ -11,19 +11,20 @@ const VoiceRSS={speech:function(e){this._validate(e),this._request(e)},_validate
 // const apiKey = 1a6f82543e5545f1b1d5dd6c037eda33;
 // const apiUrl = `https://api.voicerss.org/?key=${apiKey}&`;
 
-// function test() {
-//   VoiceRSS.speech({
-//     key: '1a6f82543e5545f1b1d5dd6c037eda33',
-//     src: 'I want to listen to a longer version',
-//     hl: 'en-gb',
-//     v: 'Alice',
-//     r: 0, 
-//     c: 'mp3',
-//     f: '44khz_16bit_stereo',
-//     ssml: false
-//   });
-// }
-// test();
+// Passing joke to VoiceRSS API
+function tellMe(joke) {
+  // console.log(`tell me: `, joke);
+    VoiceRSS.speech({
+    key: '1a6f82543e5545f1b1d5dd6c037eda33',
+    src: joke,
+    hl: 'en-gb',
+    v: 'Alice',
+    r: 0, 
+    c: 'mp3',
+    f: '44khz_16bit_stereo',
+    ssml: false
+  });
+}
 
 // Get jokes from Joke API
 async function getJokes() {
@@ -38,10 +39,10 @@ async function getJokes() {
     } else {
       joke = data.joke;
     }
-    console.log(joke);
+    // console.log(joke);
+    tellMe(joke);
   } catch (error) {
     console.log('Error here: ', error);
   }
 }
-
 getJokes();
