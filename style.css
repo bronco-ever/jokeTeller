@@ -54,11 +54,10 @@ button:disabled {
 }
 
 #closedCaption {
-  background: transparent;
-  color: #242222;
+  background: rgba(0, 0, 0, 0.3);
+  color: #f1f1f1;
   padding: 1rem;
   border-radius: 7px;
-  backdrop-filter: blur(15px);
   font-size: 30px;
   margin-top: 2rem;
 }
